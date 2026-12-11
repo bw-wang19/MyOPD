@@ -1,0 +1,39 @@
+{
+  "scope": "six_benchmark_avg_at_8",
+  "samples_per_question": 8,
+  "benchmarks": {
+    "AIME24": {
+      "questions": 30,
+      "accuracy_percent": 52.9167
+    },
+    "AIME25": {
+      "questions": 30,
+      "accuracy_percent": 35.0
+    },
+    "AMC": {
+      "questions": 83,
+      "accuracy_percent": 81.3253
+    },
+    "MATH500": {
+      "questions": 500,
+      "accuracy_percent": 88.8
+    },
+    "Minerva": {
+      "questions": 272,
+      "accuracy_percent": 28.171
+    },
+    "OlympiadBench": {
+      "questions": 675,
+      "accuracy_percent": 53.6481
+    }
+  },
+  "macro_benchmark_count": 6,
+  "macro_average_percent": 56.6435,
+  "excluded_imo_bench_questions": 136,
+  "eval_settings": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_prompt_length": 1280,
+    "max_response_length": 16384
+  }
+}

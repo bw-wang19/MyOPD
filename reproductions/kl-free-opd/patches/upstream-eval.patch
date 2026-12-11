@@ -1,0 +1,60 @@
+diff --git a/eval.sh b/eval.sh
+--- a/eval.sh
++++ b/eval.sh
+@@ -18,0 +19 @@
++export EVAL_TRUNCATION="${EVAL_TRUNCATION:-error}"                   # error, left, right or middle
+@@ -20,0 +22 @@
++export EVAL_TOP_P="${EVAL_TOP_P:-1.0}"                               # nucleus sampling threshold
+diff --git a/evaluation/run_eval.py b/evaluation/run_eval.py
+--- a/evaluation/run_eval.py
++++ b/evaluation/run_eval.py
+@@ -27,0 +28 @@
++TRUNCATION = os.environ.get("EVAL_TRUNCATION", "error")
+@@ -29,0 +31 @@
++TOP_P = float(os.environ.get("EVAL_TOP_P", "1.0"))
+@@ -33,0 +36,5 @@
++REWARD_PATH = Path(os.environ.get(
++    "EVAL_REWARD_PATH", str(ROOT / "verl/verl/utils/reward_score/__init__.py")
++)).expanduser().resolve()
++REWARD_FUNCTION = os.environ.get("EVAL_REWARD_FUNCTION", "default_compute_score")
++REWARD_MANAGER = os.environ.get("EVAL_REWARD_MANAGER", "naive")
+@@ -190 +197 @@
+-        "critic.enable=False", "reward_model.enable=False", "reward_model.reward_manager=naive",
++        "critic.enable=False", "reward_model.enable=False", f"reward_model.reward_manager={REWARD_MANAGER}",
+@@ -196 +203 @@
+-        "data.dataloader_num_workers=0", "data.filter_overlong_prompts=False", "data.truncation=error",
++        "data.dataloader_num_workers=0", "data.filter_overlong_prompts=False", f"data.truncation={TRUNCATION}",
+@@ -219 +226 @@
+-        "actor_rollout_ref.rollout.val_kwargs.top_p=1.0", "actor_rollout_ref.rollout.val_kwargs.top_k=-1",
++        f"actor_rollout_ref.rollout.val_kwargs.top_p={TOP_P}", "actor_rollout_ref.rollout.val_kwargs.top_k=-1",
+@@ -221,2 +228,2 @@
+-        f"custom_reward_function.path={quote(ROOT / 'verl/verl/utils/reward_score/__init__.py')}",
+-        "custom_reward_function.name=default_compute_score",
++        f"custom_reward_function.path={quote(REWARD_PATH)}",
++        f"custom_reward_function.name={REWARD_FUNCTION}",
+@@ -240,0 +248,2 @@
++    if os.environ.get("EVAL_ENFORCE_EAGER", "false").lower() in {"1", "true", "yes"}:
++        overrides.append("actor_rollout_ref.rollout.enforce_eager=True")
+@@ -255,0 +265,8 @@
++    if not 0 < TOP_P <= 1:
++        raise ValueError("EVAL_TOP_P must be greater than 0 and at most 1.")
++    if TRUNCATION not in {"error", "left", "right", "middle"}:
++        raise ValueError("EVAL_TRUNCATION must be error, left, right or middle.")
++    if not REWARD_PATH.is_file():
++        raise ValueError(f"evaluation reward function file does not exist: {REWARD_PATH}")
++    if not REWARD_FUNCTION.isidentifier() or not REWARD_MANAGER.isidentifier():
++        raise ValueError("EVAL_REWARD_FUNCTION and EVAL_REWARD_MANAGER must be Python identifiers")
+@@ -285,0 +303,3 @@
++        "reward_path": str(REWARD_PATH),
++        "reward_function": REWARD_FUNCTION,
++        "reward_manager": REWARD_MANAGER,
+@@ -287,2 +307,2 @@
+-        "temperature": TEMPERATURE, "top_p": 1.0, "gpus": gpus,
+-        "max_prompt_length": MAX_PROMPT, "max_response_length": MAX_RESPONSE,
++        "temperature": TEMPERATURE, "top_p": TOP_P, "gpus": gpus,
++        "max_prompt_length": MAX_PROMPT, "truncation": TRUNCATION, "max_response_length": MAX_RESPONSE,
+@@ -299,0 +320,4 @@
++    if REWARD_PATH.name == "cmopd_eval_reward.py":
++        plan["ifbench_mode"] = os.environ.get("CMOPD_IFBENCH_MODE", "loose")
++        if REWARD_MANAGER == "batch":
++            plan["code_workers"] = int(os.environ.get("CMOPD_CODE_WORKERS", "8"))

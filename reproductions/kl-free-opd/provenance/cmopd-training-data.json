@@ -1,0 +1,24 @@
+{
+  "math_code_revision": "3b77414ca51214ea685792f0b4650b93f7288d53",
+  "if_rl_revision": "05bbaf03bac608e804efc86c5f8bf99844f2d197",
+  "ifbench_revision": "ed7c12452594b7028b15807b86d3938150b663ae",
+  "source_counts": {
+    "DeepMath-103K": 25276,
+    "codecontests": 9639,
+    "taco": 9579,
+    "apps": 3462,
+    "codeforces": 2596,
+    "cmopd_if_train": 10000
+  },
+  "if_rl_source_row_count": 45879,
+  "if_rl_selection_seed": 42,
+  "if_rl_selection_unit": "zero-based input JSONL row position",
+  "if_rl_selection_sha256": "bfd75a0382fef750a8fb34465c02528464737e65c4dc1d10e9de3ca014a7e84d",
+  "if_rl_selection_note": "The paper specifies the source and count. The selected row IDs and seed were not published.",
+  "max_prompt_tokens": 1024,
+  "training_prompts_above_limit": {
+    "math": 0,
+    "code": 36,
+    "if": 73
+  }
+}

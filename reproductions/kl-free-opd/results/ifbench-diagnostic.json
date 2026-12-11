@@ -1,0 +1,86 @@
+{
+  "benchmark": "IFBench",
+  "dataset": "work/inputs/c-mopd/data/eval/IFBench.parquet",
+  "questions": 300,
+  "samples_per_question": 8,
+  "runs": [
+    {
+      "experiment": "table4-mopd",
+      "checkpoint": "work/cmopd-repro/table4-mopd/checkpoints/global_step_300/actor",
+      "run_directory": "work/cmopd-repro/table4-mopd/eval/avg8/table4-mopd_20261211_001054_292660",
+      "eval_settings": {
+        "samples_per_question": 8,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "max_prompt_length": 1792,
+        "max_response_length": 16384,
+        "truncation": "error",
+        "ifbench_mode": "loose"
+      },
+      "passed": {
+        "native": 936,
+        "strict": 911,
+        "loose": 936
+      },
+      "percent": {
+        "native": 39.0,
+        "strict": 37.9583,
+        "loose": 39.0
+      },
+      "native_mismatches": 0,
+      "response_chars_median": 357.5
+    },
+    {
+      "experiment": "table4-cmopd",
+      "checkpoint": "work/cmopd-repro/table4-cmopd/checkpoints/global_step_300/actor",
+      "run_directory": "work/cmopd-repro/table4-cmopd/eval/avg8/table4-cmopd_20261210_163145_3529607",
+      "eval_settings": {
+        "samples_per_question": 8,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "max_prompt_length": 1792,
+        "max_response_length": 16384,
+        "truncation": "error",
+        "ifbench_mode": "loose"
+      },
+      "passed": {
+        "native": 720,
+        "strict": 654,
+        "loose": 720
+      },
+      "percent": {
+        "native": 30.0,
+        "strict": 27.25,
+        "loose": 30.0
+      },
+      "native_mismatches": 0,
+      "response_chars_median": 1151.0
+    },
+    {
+      "experiment": "if-teacher-table4-ifbench",
+      "checkpoint": "work/inputs/c-mopd/runtime/Qwen3-4B-IF-RL-Specialist",
+      "run_directory": "work/cmopd-repro/if-teacher/eval/avg8/if-teacher-table4-ifbench_20261211_111837_2965273",
+      "eval_settings": {
+        "samples_per_question": 8,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "max_prompt_length": 1792,
+        "max_response_length": 16384,
+        "truncation": "error",
+        "ifbench_mode": "loose"
+      },
+      "passed": {
+        "native": 1005,
+        "strict": 928,
+        "loose": 1005
+      },
+      "percent": {
+        "native": 41.875,
+        "strict": 38.6667,
+        "loose": 41.875
+      },
+      "native_mismatches": 0,
+      "response_chars_median": 177.0
+    }
+  ]
+}

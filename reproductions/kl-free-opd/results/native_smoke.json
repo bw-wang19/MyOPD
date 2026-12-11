@@ -1,0 +1,41 @@
+{
+  "diagnostic": "PyTorch model-level smoke test",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "seed": 42,
+  "learning_rate": 1e-06,
+  "prompt_token_lengths": [
+    140,
+    83,
+    97,
+    151
+  ],
+  "response_token_lengths": [
+    128,
+    128,
+    128,
+    128
+  ],
+  "responses_ending_at_eos": 0,
+  "active_tokens": 512,
+  "positive_tokens": 285,
+  "negative_tokens": 218,
+  "tied_tokens": 9,
+  "mean_opd_reward": -0.08555487543344498,
+  "mean_binary_reward": 0.130859375,
+  "opd": {
+    "loss_before": 0.08555487543344498,
+    "grad_norm_before_clip": 5.731998443603516,
+    "query_weights_changed": 2311197,
+    "query_weights_total": 2359296,
+    "query_max_abs_change": 1.0132789611816406e-06,
+    "mean_abs_sampled_logp_change": 0.005388245452195406
+  },
+  "binary_opd": {
+    "loss_before": -0.130859375,
+    "grad_norm_before_clip": 4.018757343292236,
+    "query_weights_changed": 2309465,
+    "query_weights_total": 2359296,
+    "query_max_abs_change": 1.0132789611816406e-06,
+    "mean_abs_sampled_logp_change": 0.006728010252118111
+  }
+}

@@ -1,0 +1,8 @@
+/reproductions/kl-free-opd/work/
+/reproductions/kl-free-opd/upstream/
+/reproductions/kl-free-opd/.ray/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*

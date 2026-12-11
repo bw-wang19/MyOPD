@@ -1,0 +1,36 @@
+{
+  "opd": {
+    "step": 1,
+    "checkpoint_changed_query_weights": 17044,
+    "checkpoint_total_query_weights": 2359296,
+    "checkpoint_max_query_weight_change": 1.9073486328125e-06,
+    "checkpoint_dtype": "bfloat16",
+    "metrics": {
+      "actor/entropy": 0.36965325474739075,
+      "teacher/entropy": 0.35531502962112427,
+      "actor/grad_norm": 3.46875,
+      "actor/lr": 1e-06,
+      "actor/pg_loss": 0.1004113033413887,
+      "response_length/mean": 256.0,
+      "response_length/max": 256.0,
+      "timing_s/step": 17.825586763210595
+    }
+  },
+  "binaryopd": {
+    "step": 1,
+    "checkpoint_changed_query_weights": 17109,
+    "checkpoint_total_query_weights": 2359296,
+    "checkpoint_max_query_weight_change": 1.9073486328125e-06,
+    "checkpoint_dtype": "bfloat16",
+    "metrics": {
+      "actor/entropy": 0.36965325474739075,
+      "teacher/entropy": 0.35531502962112427,
+      "actor/grad_norm": 2.6875,
+      "actor/lr": 1e-06,
+      "actor/pg_loss": -0.1162109375,
+      "response_length/mean": 256.0,
+      "response_length/max": 256.0,
+      "timing_s/step": 17.780594523064792
+    }
+  }
+}
