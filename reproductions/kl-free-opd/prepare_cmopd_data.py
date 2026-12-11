@@ -1,5 +1,20 @@
 #!/usr/bin/env python3
-"""Prepare the revised paper's two- and three-teacher inputs and smoke subsets."""
+"""Build the Table 4 Parquets read by run_cmopd.sh.
+
+From reproductions/kl-free-opd after running setup_env.sh:
+  work/repro-env/bin/python scripts/acquire_cmopd_inputs.py
+  work/repro-env/bin/python prepare_cmopd_data.py
+
+The downloader pins the authors' math/code and benchmark files, NVIDIA IF-RL,
+and AllenAI IFBench. Preparation combines 50,552 math/code records with
+10,000 IF-RL records selected using seed 42 for this reproduction.
+
+The default directory is work/inputs/c-mopd/data. The full training input is
+train/table4.parquet. The full evaluation reads eval/table4-math.parquet,
+eval/livecodebench_v6.parquet, eval/HumanEval.parquet, eval/MBPP.parquet,
+and eval/IFBench.parquet. See provenance/cmopd-training-data.json for the
+IF-RL selection digest and prompt-length counts.
+"""
 
 import argparse
 from collections import Counter, defaultdict
@@ -266,10 +281,10 @@ def prepare(data_dir, seed, stage, tokenizer_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--stage", choices=("all", "train", "eval"), default="all")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR, help="Directory for source and output data")
+    parser.add_argument("--seed", type=int, default=42, help="IF-RL sampling seed (default: 42)")
+    parser.add_argument("--stage", choices=("all", "train", "eval"), default="all", help="Files to prepare (default: all)")
     parser.add_argument("--tokenizer", type=Path, help="Local Qwen3-4B tokenizer for train prompt lengths")
     args = parser.parse_args()
     try:

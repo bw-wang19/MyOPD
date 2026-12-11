@@ -3,6 +3,24 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK_DIR="${KL_FREE_WORK_DIR:-$ROOT/work}"
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+    cat <<'HELP'
+Usage: bash fetch_math_inputs.sh
+
+Fetch the Table 2 training and evaluation inputs from the pinned
+LemonTea03/BinaryOPD-Data revision and check each Parquet's SHA-256.
+The student and teacher model files are also fetched at pinned revisions.
+
+Paths read by run_math.sh, relative to this reproduction directory:
+  Training    work/inputs/data/train/DAPO-Math-17k.parquet
+  Evaluation  work/inputs/data/eval/math_eval.parquet
+
+Set KL_FREE_WORK_DIR to replace work/ for both scripts.
+HELP
+    exit 0
+fi
+
 mkdir -p "$WORK_DIR/inputs"
 INPUTS="$(cd "$WORK_DIR/inputs" && pwd)"
 HF="https://huggingface.co"

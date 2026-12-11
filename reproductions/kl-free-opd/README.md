@@ -34,6 +34,14 @@ bash setup_env.sh
 
 上游初始化检出 `98f57414ac6e1e9d8141f1a01cae8d4a0f23f21e`，再应用本项目的[评估适配补丁](patches/upstream-eval.patch)。补丁增加采样参数、截断和自定义判题入口。上游文件及其许可证、声明随原上游检出。环境、下载文件、权重和重新运行生成的报告写入 `work/`。 [LeapLabTHU 官方源代码](https://github.com/LeapLabTHU/KL-Free-OPD/tree/98f57414ac6e1e9d8141f1a01cae8d4a0f23f21e)
 
+## 数据复现路径
+
+以下命令从 `reproductions/kl-free-opd/` 运行。表 2 用 `bash fetch_math_inputs.sh` 下载训练和评估 Parquet，`run_math.sh` 直接读取 `work/inputs/data/` 下的文件。运行 `bash fetch_math_inputs.sh --help` 可查看具体文件名和 SHA-256 校验方式。
+
+表 4 先运行 `work/repro-env/bin/python scripts/acquire_cmopd_inputs.py`，再运行 `work/repro-env/bin/python prepare_cmopd_data.py`。后一步也由 `run_cmopd_pipeline.sh` 自动执行。训练和评估脚本读取 `work/inputs/c-mopd/data/`。运行 `work/repro-env/bin/python prepare_cmopd_data.py --help` 可查看来源、抽样规则和各 Parquet 的路径。
+
+如果只需要核对实验使用的数据，可以运行 Hugging Face 上的 `data/reconstruct.py`。它将八份 Parquet 写入指定目录，并对照固定清单校验行数和 SHA-256。这里的表 4 指令样本对应本次复现的 10,000 行抽样。 [独立数据重建入口](https://huggingface.co/Makise-Kurisu/MyOPD/tree/main/reproductions/kl-free-opd/data)
+
 ## 表 2 · 1.5B 数学实验
 
 学生为 DeepSeek-R1-Distill-Qwen-1.5B，教师为 JustRL-DeepSeek-1.5B，采用作者发布的 DAPO-Math-17k。下载脚本固定模型与数据版本并校验主要文件的 SHA-256。冒烟测试每组在单卡更新一步，评估 12 道题并每题采样一次。
