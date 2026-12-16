@@ -1,0 +1,19 @@
+{
+  "reproduction": "../../reproductions/kl-free-opd",
+  "runtime": "work/upstream",
+  "assets": "../../reproductions/kl-free-opd/work/inputs/c-mopd",
+  "data": "work/data",
+  "runs": "work/runs",
+  "python": "../../reproductions/kl-free-opd/work/repro-env/bin/python",
+  "gpus": "0,1,2,3",
+  "steps": 300,
+  "batch_size": 256,
+  "save_freq": 50,
+  "epsilon": 0.8,
+  "position_bin_size": 256,
+  "max_prompt_tokens": 1024,
+  "max_response_tokens": 8192,
+  "eval_max_prompt_tokens": 1792,
+  "eval_max_response_tokens": 16384,
+  "eos_token_ids": null
+}
