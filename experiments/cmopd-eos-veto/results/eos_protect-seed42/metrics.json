@@ -1,0 +1,447 @@
+{
+  "experiment": {
+    "arm": "eos_protect",
+    "seed": 42,
+    "profile": "full",
+    "eos_token_ids": [
+      151643,
+      151645
+    ]
+  },
+  "base_commit": "2089e8e58df2b1c7192a11fc74cf4b50d96f9108",
+  "runtime_patch_sha256": "21618634e21eabc7cdfcc849fb77b27669fe0d7606efdd482685bea462c9b7aa",
+  "training": {
+    "gpu_count": 8,
+    "lr": 1e-06,
+    "temperature": 1,
+    "top_p": 1,
+    "batch_size": 256,
+    "steps": 300,
+    "epsilon": 0.8,
+    "position_bin_size": 256,
+    "max_prompt_tokens": 1024,
+    "max_response_tokens": 8192,
+    "save_freq": 50
+  },
+  "data_split": {
+    "input_sha256": "ded99f01969db942c8ee08ace5ffeab439bc0865ffd7fe3a3e9877d76aa0ee38",
+    "seed": 42,
+    "per_domain": 150,
+    "training_rows": 59993,
+    "diagnostic_rows": 450,
+    "files": {
+      "train.parquet": "c11e24d618a32a7f9008c48e9f54fa91e4f2bdcca62e726aca6859f046a136a4",
+      "diagnostic.parquet": "db12cb765465e7b1341ccb07c7aa6f87abeace3e7e0323d8b6adb90a51d03366",
+      "smoke.parquet": "08b2df43ca04ded7dcbbd23b4d626247dde4bba20ca64806017f6f44c5c4ac63"
+    }
+  },
+  "evaluation": {
+    "settings": {
+      "samples_per_question": 8,
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_prompt_length": 1792,
+      "max_response_length": 16384,
+      "truncation": "error",
+      "ifbench_mode": "loose"
+    },
+    "dataset_sha256": {
+      "table4-math.parquet": "e0993c97ba38417629df461015e9093268befd72469d269c09e3e0a9d070f1ca",
+      "livecodebench_v6.parquet": "e40ad27574c4e27bd0947f38530efe59b98999b59b5172c486c1f66ef2726a09",
+      "HumanEval.parquet": "226cee9f97391ca5c61d3056121f9c575b35f37542fa52dd78447c67ce6f9fd9",
+      "MBPP.parquet": "ce5664b208f50ee14ba9cf8e64a24f617ce16870cbe41d436c5895263e0085cd",
+      "IFBench.parquet": "0eea8512826cd895576a3a74c53f4783ad9de907895d1764052d52ae69591981"
+    },
+    "benchmark_percent": {
+      "AIME24": 61.66666666666667,
+      "AIME25": 54.166666666666664,
+      "AMC": 85.2409638554217,
+      "MATH500": 93.475,
+      "Minerva": 36.39705882352941,
+      "OlympiadBench": 60.07407407407407,
+      "LCB v6": 37.642857142857146,
+      "HumanEval": 91.53963414634147,
+      "MBPP": 54.400000000000006,
+      "IFBench": 29.666666666666668
+    },
+    "macro_percent": 60.42695880422238,
+    "math_mean_percent": 65.17007168105975,
+    "code_mean_percent": 61.19416376306621,
+    "if_strict_percent": 26.708333333333336,
+    "if_chars_median": 890.5,
+    "if_retokenized_length_median": 202.5,
+    "constraint_failures": {
+      "count:conjunctions": {
+        "total": 56,
+        "failed_strict": 31,
+        "failed_loose": 31
+      },
+      "count:keywords_multiple": {
+        "total": 40,
+        "failed_strict": 40,
+        "failed_loose": 40
+      },
+      "count:numbers": {
+        "total": 64,
+        "failed_strict": 27,
+        "failed_loose": 27
+      },
+      "count:person_names": {
+        "total": 48,
+        "failed_strict": 5,
+        "failed_loose": 5
+      },
+      "count:pronouns": {
+        "total": 64,
+        "failed_strict": 16,
+        "failed_loose": 16
+      },
+      "count:punctuation": {
+        "total": 48,
+        "failed_strict": 44,
+        "failed_loose": 44
+      },
+      "count:unique_word_count": {
+        "total": 72,
+        "failed_strict": 42,
+        "failed_loose": 42
+      },
+      "count:word_count_range": {
+        "total": 88,
+        "failed_strict": 85,
+        "failed_loose": 85
+      },
+      "count:words_japanese": {
+        "total": 40,
+        "failed_strict": 28,
+        "failed_loose": 28
+      },
+      "custom:character_reverse": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "custom:csv_city": {
+        "total": 8,
+        "failed_strict": 0,
+        "failed_loose": 0
+      },
+      "custom:csv_quotes": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "custom:csv_special_character": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "custom:date_format_list": {
+        "total": 8,
+        "failed_strict": 7,
+        "failed_loose": 7
+      },
+      "custom:european_capitals_sort": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "custom:mcq_count_length": {
+        "total": 8,
+        "failed_strict": 6,
+        "failed_loose": 6
+      },
+      "custom:multiples": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "custom:reverse_newline": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "custom:sentence_alphabet": {
+        "total": 8,
+        "failed_strict": 2,
+        "failed_loose": 2
+      },
+      "custom:word_reverse": {
+        "total": 8,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "format:emoji": {
+        "total": 72,
+        "failed_strict": 28,
+        "failed_loose": 28
+      },
+      "format:line_indent": {
+        "total": 72,
+        "failed_strict": 60,
+        "failed_loose": 42
+      },
+      "format:list": {
+        "total": 72,
+        "failed_strict": 33,
+        "failed_loose": 33
+      },
+      "format:newline": {
+        "total": 48,
+        "failed_strict": 37,
+        "failed_loose": 37
+      },
+      "format:no_bullets_bullets": {
+        "total": 40,
+        "failed_strict": 15,
+        "failed_loose": 15
+      },
+      "format:no_whitespace": {
+        "total": 32,
+        "failed_strict": 24,
+        "failed_loose": 24
+      },
+      "format:options": {
+        "total": 48,
+        "failed_strict": 9,
+        "failed_loose": 9
+      },
+      "format:output_template": {
+        "total": 32,
+        "failed_strict": 1,
+        "failed_loose": 1
+      },
+      "format:parentheses": {
+        "total": 64,
+        "failed_strict": 55,
+        "failed_loose": 55
+      },
+      "format:quote_unquote": {
+        "total": 40,
+        "failed_strict": 1,
+        "failed_loose": 0
+      },
+      "format:quotes": {
+        "total": 64,
+        "failed_strict": 55,
+        "failed_loose": 55
+      },
+      "format:sub-bullets": {
+        "total": 96,
+        "failed_strict": 43,
+        "failed_loose": 0
+      },
+      "format:thesis": {
+        "total": 72,
+        "failed_strict": 52,
+        "failed_loose": 52
+      },
+      "format:title_case": {
+        "total": 32,
+        "failed_strict": 8,
+        "failed_loose": 8
+      },
+      "ratio:overlap": {
+        "total": 96,
+        "failed_strict": 93,
+        "failed_loose": 90
+      },
+      "ratio:sentence_balance": {
+        "total": 56,
+        "failed_strict": 34,
+        "failed_loose": 24
+      },
+      "ratio:sentence_type": {
+        "total": 48,
+        "failed_strict": 46,
+        "failed_loose": 45
+      },
+      "ratio:sentence_words": {
+        "total": 56,
+        "failed_strict": 56,
+        "failed_loose": 56
+      },
+      "ratio:stop_words": {
+        "total": 96,
+        "failed_strict": 61,
+        "failed_loose": 59
+      },
+      "repeat:repeat_change": {
+        "total": 24,
+        "failed_strict": 16,
+        "failed_loose": 16
+      },
+      "repeat:repeat_simple": {
+        "total": 16,
+        "failed_strict": 16,
+        "failed_loose": 16
+      },
+      "repeat:repeat_span": {
+        "total": 32,
+        "failed_strict": 32,
+        "failed_loose": 32
+      },
+      "sentence:alliteration_increment": {
+        "total": 40,
+        "failed_strict": 23,
+        "failed_loose": 20
+      },
+      "sentence:increment": {
+        "total": 64,
+        "failed_strict": 58,
+        "failed_loose": 44
+      },
+      "sentence:keyword": {
+        "total": 120,
+        "failed_strict": 81,
+        "failed_loose": 80
+      },
+      "words:alphabet": {
+        "total": 48,
+        "failed_strict": 48,
+        "failed_loose": 48
+      },
+      "words:consonants": {
+        "total": 120,
+        "failed_strict": 114,
+        "failed_loose": 114
+      },
+      "words:keywords_specific_position": {
+        "total": 32,
+        "failed_strict": 32,
+        "failed_loose": 32
+      },
+      "words:last_first": {
+        "total": 40,
+        "failed_strict": 40,
+        "failed_loose": 40
+      },
+      "words:no_consecutive": {
+        "total": 64,
+        "failed_strict": 56,
+        "failed_loose": 56
+      },
+      "words:odd_even_syllables": {
+        "total": 72,
+        "failed_strict": 72,
+        "failed_loose": 72
+      },
+      "words:palindrome": {
+        "total": 56,
+        "failed_strict": 17,
+        "failed_loose": 17
+      },
+      "words:paragraph_last_first": {
+        "total": 48,
+        "failed_strict": 41,
+        "failed_loose": 40
+      },
+      "words:prime_lengths": {
+        "total": 40,
+        "failed_strict": 40,
+        "failed_loose": 39
+      },
+      "words:repeats": {
+        "total": 40,
+        "failed_strict": 30,
+        "failed_loose": 30
+      },
+      "words:start_verb": {
+        "total": 48,
+        "failed_strict": 35,
+        "failed_loose": 30
+      },
+      "words:vowel": {
+        "total": 80,
+        "failed_strict": 79,
+        "failed_loose": 79
+      },
+      "words:words_position": {
+        "total": 24,
+        "failed_strict": 16,
+        "failed_loose": 16
+      }
+    },
+    "normal_termination_rate": 0.9618449981678271,
+    "length_cap_rate": 0.038155001832172956,
+    "if_normal_termination_rate": 0.92,
+    "if_length_cap_rate": 0.08,
+    "if_generated_token_median": 203.5,
+    "length_note": "Native vLLM token counts include sampled stop tokens; finish_reason distinguishes normal stop and length cap. Retokenized lengths are also retained separately."
+  },
+  "question_counts": {
+    "AIME24": 30,
+    "AIME25": 30,
+    "AMC": 83,
+    "MATH500": 500,
+    "Minerva": 272,
+    "OlympiadBench": 675,
+    "LCB v6": 175,
+    "HumanEval": 164,
+    "MBPP": 500,
+    "IFBench": 300
+  },
+  "history_table4_cmopd": {
+    "benchmark_percent": {
+      "AIME24": 62.0833,
+      "AIME25": 55.0,
+      "AMC": 86.2952,
+      "MATH500": 92.8,
+      "Minerva": 37.6379,
+      "OlympiadBench": 60.0926,
+      "LCB v6": 36.9286,
+      "HumanEval": 91.2348,
+      "MBPP": 55.15,
+      "IFBench": 30.0
+    },
+    "math_mean_percent": 65.6515,
+    "code_mean_percent": 61.10446666666667,
+    "macro_percent": 60.7222,
+    "if_passed": {
+      "loose": 720,
+      "strict": 654
+    },
+    "if_chars_median": 1151.0
+  },
+  "ifbench": {
+    "passed": {
+      "strict": 641,
+      "loose": 712
+    },
+    "bootstrap": {
+      "unit": "question",
+      "resamples": 2000,
+      "seed": 42,
+      "level": 0.95
+    },
+    "loose_pp": -0.33333333333333337,
+    "strict_pp": -0.5416666666666643,
+    "loose_interval": [
+      -1.7083333333333333,
+      0.9166666666666666
+    ],
+    "up": 36,
+    "down": 36,
+    "same": 228
+  },
+  "if_training": {
+    "valid": 9758855,
+    "domain_positive": 1205698,
+    "domain_negative": 6832472,
+    "domain_tie": 1720685,
+    "consensus_kept": 7892877,
+    "vetoed_positive": 111264,
+    "vetoed_negative": 34029,
+    "sampled_eos": 11783,
+    "sampled_eos_positive": 4965,
+    "sampled_eos_positive_vetoed": 2379,
+    "ordinary_positive": 1200733,
+    "ordinary_positive_vetoed": 108885,
+    "eos_restore_candidates": 2379,
+    "eos_restored": 2374,
+    "ordinary_donors_removed": 2374,
+    "eos_unmatched": 5,
+    "actual_kept": 7892877,
+    "actual_eos_positive": 4960
+  }
+}

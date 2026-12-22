@@ -1,0 +1,104 @@
+--- a/experiments/cmopd-eos-veto/prepare_data.py
++++ b/experiments/cmopd-eos-veto/prepare_data.py
+@@ -56,5 +56,6 @@
+     import pyarrow.parquet as pq
+     from transformers import AutoTokenizer
+-    table = pq.read_table(args.input)
++    import pyarrow as pa
++    table = pq.read_table(args.input, columns=["ability", "data_source", "prompt"])
+     tokenizer = AutoTokenizer.from_pretrained(args.student, local_files_only=True, trust_remote_code=False)
+     rows = table.to_pylist()
+@@ -65,6 +66,5 @@
+         if len(tokens) <= args.max_prompt_tokens:
+             eligible.append(i)
+-    table = table.take(eligible)
+-    rows = table.to_pylist()
++    rows = [rows[i] for i in eligible]
+     train, diagnostic, heldout = split_indices(rows, args.per_domain, args.seed)
+     if not train:
+@@ -79,7 +79,19 @@
+             counts[domain] += 1
+     args.output.mkdir(parents=True)
+-    import pyarrow as pa
++    # Keep the original Arrow chunks. Combining the large nested ground-truth
++    # strings across this dataset overflows the 32-bit Arrow string offsets.
++    parquet = pq.ParquetFile(args.input)
+     for name, indices in [("train.parquet", train), ("diagnostic.parquet", diagnostic), ("smoke.parquet", smoke)]:
+-        partition = table.take(indices)
++        selected = {eligible[i] for i in indices}
++        batches = []
++        offset = 0
++        for batch in parquet.iter_batches(batch_size=512):
++            local = [i for i in range(batch.num_rows) if offset + i in selected]
++            offset += batch.num_rows
++            if local:
++                batches.append(batch.take(local))
++        partition = pa.Table.from_batches(batches, schema=parquet.schema_arrow)
++        if partition.num_rows != len(indices):
++            raise ValueError(f"Incomplete partition: {name}")
+         label = "diagnostic" if name == "diagnostic.parquet" else "train"
+         split_column = pa.array([label] * len(indices))
+@@ -88,5 +100,5 @@
+         else:
+             partition = partition.append_column("split", split_column)
+-        pq.write_table(partition, args.output / name)
++        pq.write_table(partition, args.output / name, row_group_size=512)
+     manifest = {"input": str(args.input.resolve()),
+                 "input_sha256": hashlib.sha256(args.input.read_bytes()).hexdigest(),
+--- a/experiments/cmopd-eos-veto/prepare_runtime.py
++++ b/experiments/cmopd-eos-veto/prepare_runtime.py
+@@ -65,4 +65,9 @@
+             tar.extractall(stage)
+         route = stage / "verl/verl/workers/mopd_routing.py"
++        rollout_config = stage / "verl/verl/workers/config/rollout.py"
++        rollout_config.write_text(replace_once(
++            rollout_config.read_text(), '    mode: str = "sync"',
++            '    mode: str = "sync"\n    seed: int = 0',
++        ))
+         if "def compute_consensus_scores(" not in route.read_text():
+             raise ValueError("Missing pinned consensus interface")
+--- a/experiments/cmopd-eos-veto/run.py
++++ b/experiments/cmopd-eos-veto/run.py
+@@ -50,5 +50,7 @@
+     cfg = {**DEFAULTS, **supplied}
+     for key in PATH_KEYS:
+-        cfg[key] = str((ROOT / cfg[key]).resolve())
++        path = ROOT / cfg[key]
++        # Follow directory links, but keep the virtual environment's interpreter.
++        cfg[key] = str(path.parent.resolve() / path.name if key == "python" else path.resolve())
+     for key in ("steps", "batch_size", "save_freq", "position_bin_size", "max_prompt_tokens",
+                 "max_response_tokens", "eval_max_prompt_tokens", "eval_max_response_tokens"):
+@@ -177,5 +179,5 @@
+            "MAX_VAL_RESP_LENGTH": str(response), "PPO_MAX_TOKEN_LEN_PER_GPU": "12288",
+            "LOG_PROB_MAX_TOKEN_LEN_PER_GPU": "12288", "REWARD_MAX_TOKEN_LEN_PER_GPU": "12288",
+-           "VLLM_GPU_MEMORY_UTILIZATION": "0.35", "TOTAL_EPOCHS": "100",
++           "VLLM_GPU_MEMORY_UTILIZATION": "0.26", "TOTAL_EPOCHS": "100",
+            "SAVE_FREQ": str(1 if smoke else cfg["save_freq"]), "TEST_FREQ": "-1",
+            "CONSENSUS_EPSILON": str(cfg["epsilon"])}
+@@ -190,5 +192,8 @@
+            "actor_rollout_ref.actor.fsdp_config.model_dtype=fp32",
+            "actor_rollout_ref.actor.fsdp_config.optimizer_offload=True",
+-           "actor_rollout_ref.actor.fsdp_config.param_offload=False",
++           "actor_rollout_ref.actor.fsdp_config.param_offload=True",
++           "actor_rollout_ref.actor.fsdp_config.forward_prefetch=False",
++           "actor_rollout_ref.actor.entropy_from_logits_with_chunking=True",
++           "actor_rollout_ref.actor.use_torch_compile=False",
+            "actor_rollout_ref.rollout.enforce_eager=True", "actor_rollout_ref.rollout.max_num_seqs=64",
+            "actor_rollout_ref.rollout.top_p=1.0", "actor_rollout_ref.rollout.top_k=-1",
+@@ -214,5 +219,5 @@
+                     "EVAL_MAX_RESPONSE_LENGTH": "256" if smoke else str(cfg["eval_max_response_tokens"]),
+                     "EVAL_VAL_BATCH_SIZE": "16", "EVAL_MAX_NUM_SEQS": "64",
+-                    "EVAL_GPU_MEMORY_UTILIZATION": "0.55", "EVAL_ALLOW_SHARED_GPUS": "0",
++                    "EVAL_GPU_MEMORY_UTILIZATION": "0.55", "EVAL_ALLOW_SHARED_GPUS": os.environ.get("EVAL_ALLOW_SHARED_GPUS", "0"),
+                     "EVAL_SKIP_GPU_MEMORY_CHECK": "0"})
+         evaldir = Path(cfg["assets"]) / "data/eval"
+--- a/experiments/cmopd-eos-veto/summarize.py
++++ b/experiments/cmopd-eos-veto/summarize.py
+@@ -167,4 +167,7 @@
+             raise ValueError("Incomplete training run")
+         config = {k: v for k, v in manifest["config"].items() if k not in ("runs",)}
++        if "gpus" in config:
++            # Physical IDs vary between parallel groups. The shard count must match.
++            config["gpus"] = len(config["gpus"].split(","))
+         protocol = (config, manifest["split_sha256"], manifest["runtime_manifest_sha256"],
+                     result["settings"], result["dataset_sha256"])
